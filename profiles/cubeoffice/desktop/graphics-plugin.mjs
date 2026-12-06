@@ -180,10 +180,10 @@ export function cubeOfficeGraphicsPlugin() {
 						`import { exportTextSurfacePdf } from ${JSON.stringify(output)};\n` +
 						replaceOnce(
 							source,
-							"? tab.document.conversion",
-							`? editor.format === "text"
-								? exportTextSurfacePdf(editor, guard.signal)
-								: tab.document.conversion`,
+							"const blob = await guard.wait(() => {",
+							`const blob = await guard.wait(() => {
+					if (forPrinting && editor.format === "text")
+						return exportTextSurfacePdf(editor, guard.signal);`,
 						),
 					map: null,
 				};
