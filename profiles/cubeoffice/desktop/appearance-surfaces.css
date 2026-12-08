@@ -82,18 +82,20 @@
 
 	/* A screen-only reading treatment: authored colors remain in the document
 	   model and print/PDF output. Counter-transform raster artwork on the page. */
-	:root[data-cubeoffice-appearance="dark"]:not([data-als-ofs-capturing]) .als-ofs-docx-word-page {
+	:root[data-cubeoffice-appearance="dark"] .als-ofs-docx-word-page:not([data-als-ofs-capturing]) {
 		filter: invert(1) hue-rotate(180deg);
 		--als-ofs-docx-reading-image-filter: invert(1) hue-rotate(180deg);
 	}
 
-	:root[data-cubeoffice-appearance="dark"]:not([data-als-ofs-capturing])
-		.als-ofs-docx-word-page[style*="background-color: rgb(255, 255, 255)"] {
+	:root[data-cubeoffice-appearance="dark"]
+		.als-ofs-docx-word-page:not(
+			[data-als-ofs-capturing]
+		)[style*="background-color: rgb(255, 255, 255)"] {
 		background-color: #dadada !important;
 	}
 
-	:root[data-cubeoffice-appearance="dark"]:not([data-als-ofs-capturing])
-		.als-ofs-docx-word-page
+	:root[data-cubeoffice-appearance="dark"]
+		.als-ofs-docx-word-page:not([data-als-ofs-capturing])
 		:is(
 			img:not(.als-ofs-docx-word-inline--picture):not(
 					.als-ofs-docx-word-picture-crop-backdrop

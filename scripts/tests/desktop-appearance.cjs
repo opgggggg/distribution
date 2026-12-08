@@ -27,6 +27,7 @@ const selectors = [
 	".als-ofs-ui-dropdown__trigger:not(:disabled)",
 	".als-ofs-ui-menu__item:not([data-disabled]), .als-ofs-ui-dropdown__item:not(:disabled)",
 	".als-ofs-ui-editor-dock__title",
+	".als-ofs-docx-word-compare__label,.als-ofs-docx-word-merge__summary,.als-ofs-docx-word-merge__resolve,.als-ofs-docx-word-merge__resolve-context span,.als-ofs-docx-word-merge__resolve-index,.als-ofs-docx-office-editor__compare-index,.als-ofs-docx-office-editor__compare-badges > span",
 	".als-ofs-xlsx-column-header,.als-ofs-xlsx-row-header,.als-ofs-xlsx-sheet-tab",
 	".client-services-settings button, .client-services-settings a",
 	".about-dialog button, .about-dialog__summary, .about-dialog__version, .about-dialog__formats span",
@@ -285,6 +286,22 @@ export function mountNativeUi(name){const host=document.createElement('div');hos
 						await page.keyboard.press("Escape");
 					}
 				}
+				if (format === "Word document") {
+					await page.evaluate(() => {
+						const fixture = document.createElement("section");
+						fixture.id = "compare-theme-fixture";
+						fixture.className = "als-ofs-editor-ui als-ofs-docx-office-editor";
+						fixture.style.cssText =
+							"position:fixed;right:16px;top:190px;width:340px;height:auto;min-height:0;z-index:5000;display:block;background:var(--als-ofs-ui-surface);padding:12px";
+						fixture.innerHTML =
+							'<div class="als-ofs-docx-word-compare__label">Comparison label <span>Context</span></div><div class="als-ofs-docx-word-merge"><div class="als-ofs-docx-word-merge__summary">Merge summary</div><div class="als-ofs-docx-word-merge__resolve"><span class="als-ofs-docx-word-merge__resolve-index">1</span><div class="als-ofs-docx-word-merge__resolve-context"><span>Resolve context</span></div></div></div><span class="als-ofs-docx-office-editor__compare-index">2</span><div class="als-ofs-docx-office-editor__compare-badges"><span>Unchanged</span></div>';
+						document.body.append(fixture);
+					});
+					await audit(page, "Word-compare-surfaces", mode, results);
+					await page.evaluate(() =>
+						document.getElementById("compare-theme-fixture").remove(),
+					);
+				}
 				assert.deepEqual(errors, [], format + " must not throw while changing ribbon tabs");
 				await page.close();
 			}
@@ -469,8 +486,21 @@ export function mountNativeUi(name){const host=document.createElement('div');hos
 						} catch {
 							failed = true;
 						}
-						const restored =
-							!document.documentElement.hasAttribute("data-als-ofs-capturing");
+						const restored = !page.hasAttribute("data-als-ofs-capturing");
+						const other = document.createElement("div");
+						other.className = "als-ofs-docx-word-page";
+						other.style.backgroundColor = "white";
+						page.parentElement.append(other);
+						const before = getComputedStyle(other).filter;
+						const isolated = await withDocumentCaptureAppearance(
+							page,
+							async () =>
+								page.getAttribute("data-als-ofs-capturing") === "true" &&
+								!document.documentElement.hasAttribute("data-als-ofs-capturing") &&
+								getComputedStyle(page).filter === "none" &&
+								getComputedStyle(other).filter === before,
+						);
+						other.remove();
 						picture.remove();
 						return {
 							screenFilter,
@@ -478,6 +508,7 @@ export function mountNativeUi(name){const host=document.createElement('div');hos
 							figurePixel,
 							failed,
 							restored,
+							isolated,
 						};
 					});
 					assert.match(
@@ -496,7 +527,7 @@ export function mountNativeUi(name){const host=document.createElement('div');hos
 						"AI figure captures preserve grayscale",
 					);
 					assert.ok(
-						colors.failed && colors.restored,
+						colors.failed && colors.restored && colors.isolated,
 						"failed captures restore reading appearance",
 					);
 				}
