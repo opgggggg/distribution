@@ -1,5 +1,5 @@
 import { createUiArtifactSurfaceHandle, useUiEditorI18n, type UiArtifactFormatContribution } from "@yaochn/als-office-editor-ui/vue";
-import { defineComponent, h, type PropType } from "vue";
+import { defineComponent, h, onMounted, onUnmounted, ref, type PropType } from "vue";
 import type { EpubSource } from "./archive.js";
 import { EPUB_ARTIFACT_PLUGIN } from "./office.js";
 import { EpubReader } from "./vue/reader.js";
@@ -13,6 +13,22 @@ const OfficeEpubReader = defineComponent({
 	},
 	setup(props, { attrs, expose }) {
 		const i18n = useUiEditorI18n();
+		const currentScheme = () => {
+			if (typeof document === "undefined") return undefined;
+			const scheme = getComputedStyle(document.documentElement).colorScheme;
+			return scheme === "light" || scheme === "dark" ? scheme : undefined;
+		};
+		const colorScheme = ref<"light" | "dark" | undefined>(currentScheme());
+		let appearanceObserver: MutationObserver | undefined;
+		onMounted(() => {
+			const update = () => {
+				colorScheme.value = currentScheme();
+			};
+			update();
+			appearanceObserver = new MutationObserver(update);
+			appearanceObserver.observe(document.documentElement, { attributes: true });
+		});
+		onUnmounted(() => appearanceObserver?.disconnect());
 		let reader: Record<string, unknown> | null = null;
 		expose(new Proxy({}, {
 			get: (_, key) => reader?.[key as string],
@@ -20,7 +36,7 @@ const OfficeEpubReader = defineComponent({
 			has: (_, key) => Boolean(reader && key in reader),
 		}));
 		return () => h(EpubReader, {
-			...attrs, source: props.source, fileName: props.fileName, locale: i18n.value.locale,
+			...attrs, colorScheme: colorScheme.value, source: props.source, fileName: props.fileName, locale: i18n.value.locale,
 			ref: (value: unknown) => { reader = value as Record<string, unknown> | null; },
 		});
 	},

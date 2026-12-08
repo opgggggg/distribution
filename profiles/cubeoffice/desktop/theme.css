@@ -1,3 +1,5 @@
+@import "./appearance-surfaces.css";
+
 :root {
 	--cubeoffice-primary: #6d28d9;
 	--cubeoffice-strong: #4c1d95;

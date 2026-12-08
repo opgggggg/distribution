@@ -1,0 +1,405 @@
+/* Legacy extensions and native dialogs outside the editor shell use the same palette. */
+:root[data-cubeoffice-appearance] {
+	--office-text: var(--graphics-text);
+	--office-panel: var(--graphics-panel);
+	--office-surface: var(--graphics-muted);
+	--office-border: var(--graphics-border);
+}
+
+/* Settings extensions share the host dialog's tokens, including portalled dialogs. */
+:is(.client-services-settings, .cube-ofd-trust) {
+	--office-text: var(--als-ofs-ui-text);
+	--office-panel: var(--als-ofs-ui-surface);
+	--office-surface: var(--als-ofs-ui-surface-muted);
+	--office-border: var(--als-ofs-ui-border);
+	color: var(--als-ofs-ui-text);
+}
+
+:root[data-cubeoffice-appearance] :is(.client-services-settings, .cube-ofd-trust) a {
+	color: var(--graphics-accent, var(--als-ofs-ui-accent));
+}
+
+.cube-ofd-trust input[type="checkbox"] {
+	accent-color: var(--graphics-accent, var(--als-ofs-ui-accent));
+}
+
+.cube-ofd-trust button:focus-visible {
+	outline: 2px solid var(--als-ofs-ui-focus);
+	outline-offset: 2px;
+}
+
+@media screen {
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.als-ofs-editor-ui, .als-ofs-editor-ui-popover, .desktop-app) {
+		--als-ofs-ui-accent: var(--graphics-accent) !important;
+		--als-ofs-ui-accent-hover: #dfccff !important;
+		--als-ofs-ui-selection-indicator: var(--graphics-accent) !important;
+		--als-ofs-ui-gallery-selected-surface: var(--graphics-selected) !important;
+		--als-ofs-ui-danger-surface: #492a34 !important;
+		--als-ofs-ui-danger: #fda4af !important;
+		--als-ofs-ui-danger-hover: #fecdd3 !important;
+		--office-text: var(--graphics-text);
+		--office-panel: var(--graphics-panel);
+		--office-surface: var(--graphics-muted);
+		--office-border: var(--graphics-border);
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .als-ofs-docx-office-editor {
+		--als-ofs-docx-office-outline-hover: var(--graphics-hover);
+		--als-ofs-docx-office-outline-current: var(--graphics-selected);
+		--als-ofs-docx-office-outline-current-hover: var(--graphics-hover);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(
+			.als-ofs-docx-office-editor,
+			.als-ofs-docx-office-editor__stage,
+			.als-ofs-docx-word-canvas
+		) {
+		background: var(--graphics-stage) !important;
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .als-ofs-docx-word-ruler {
+		border-color: var(--graphics-border);
+		background: linear-gradient(
+			90deg,
+			var(--graphics-muted) 0 var(--als-ofs-docx-word-ruler-left-margin),
+			var(--graphics-panel) var(--als-ofs-docx-word-ruler-left-margin)
+				calc(100% - var(--als-ofs-docx-word-ruler-right-margin)),
+			var(--graphics-muted) calc(100% - var(--als-ofs-docx-word-ruler-right-margin)) 100%
+		);
+		color: var(--graphics-secondary);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.als-ofs-docx-word-ruler__number, .als-ofs-docx-word-ruler__marker) {
+		color: var(--graphics-secondary);
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .als-ofs-docx-word-ruler__tick {
+		background: var(--graphics-secondary);
+	}
+
+	/* A screen-only reading treatment: authored colors remain in the document
+	   model and print/PDF output. Counter-transform raster artwork on the page. */
+	:root[data-cubeoffice-appearance="dark"]:not([data-als-ofs-capturing]) .als-ofs-docx-word-page {
+		filter: invert(1) hue-rotate(180deg);
+		--als-ofs-docx-reading-image-filter: invert(1) hue-rotate(180deg);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]:not([data-als-ofs-capturing])
+		.als-ofs-docx-word-page[style*="background-color: rgb(255, 255, 255)"] {
+		background-color: #dadada !important;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]:not([data-als-ofs-capturing])
+		.als-ofs-docx-word-page
+		:is(
+			img:not(.als-ofs-docx-word-inline--picture):not(
+					.als-ofs-docx-word-picture-crop-backdrop
+				),
+			video,
+			canvas
+		) {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .desktop-app .als-ofs-xlsx-office-editor {
+		--als-ofs-xlsx-bg: var(--graphics-stage);
+		--als-ofs-xlsx-surface: var(--graphics-panel);
+		--als-ofs-xlsx-cell-bg: var(--graphics-panel);
+		--als-ofs-xlsx-text: var(--graphics-text);
+		--als-ofs-xlsx-muted: var(--graphics-secondary);
+		--als-ofs-xlsx-text-faint: var(--graphics-secondary);
+		--als-ofs-xlsx-border: var(--graphics-border);
+		--als-ofs-xlsx-border-strong: #625a75;
+		--als-ofs-xlsx-grid-header: var(--graphics-muted);
+		--als-ofs-xlsx-grid-header-hover: var(--graphics-hover);
+		--als-ofs-xlsx-shell-muted: var(--graphics-muted);
+		--als-ofs-xlsx-shell-hover: var(--graphics-hover);
+		--als-ofs-xlsx-green: var(--graphics-accent);
+		--als-ofs-xlsx-green-dark: #dfccff;
+		--als-ofs-xlsx-green-soft: var(--graphics-selected);
+		--als-ofs-xlsx-selection-fill: var(--graphics-selected);
+		--als-ofs-xlsx-focus: var(--graphics-accent);
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .cube-ofd-trust .error {
+		color: #fda4af;
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .als-ofs-ui-ribbon-gallery__preview-text {
+		color: var(--graphics-text) !important;
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .cube-notes {
+		--notes-panel: var(--graphics-panel);
+		--notes-stage: var(--graphics-stage);
+		--notes-text: var(--graphics-text);
+		--notes-muted: var(--graphics-secondary);
+		--notes-border: var(--graphics-border);
+		--notes-selected: var(--graphics-selected);
+		--notes-hover: var(--graphics-hover);
+		--notes-accent: var(--graphics-accent);
+		color-scheme: dark;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.cubexp-text-editor .cm-editor, .cubexp-text-viewer .hljs, .cubexp-text-viewer pre) {
+		background: var(--graphics-panel);
+		color: var(--graphics-text);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		.cubexp-text-editor
+		:is(.cm-gutters, .cm-panels, .cm-tooltip) {
+		background: var(--graphics-muted);
+		color: var(--graphics-secondary);
+		border-color: var(--graphics-border);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		.cubexp-text-editor
+		:is(.cm-activeLine, .cm-activeLineGutter, .cm-foldPlaceholder) {
+		background: var(--graphics-hover);
+		color: var(--graphics-text);
+	}
+
+	:root[data-cubeoffice-appearance="dark"] .cubexp-text-editor .cm-cursor {
+		border-left-color: var(--graphics-text);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.cubexp-text-editor, .cubexp-text-viewer)
+		:is(.hljs-keyword, .hljs-selector-tag, .hljs-literal) {
+		color: #c9afff;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.cubexp-text-editor, .cubexp-text-viewer)
+		:is(.hljs-string, .hljs-regexp, .hljs-addition) {
+		color: #a5d6a7;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.cubexp-text-editor, .cubexp-text-viewer)
+		:is(.hljs-comment, .hljs-quote) {
+		color: #aaa5b8;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.cubexp-text-editor, .cubexp-text-viewer)
+		:is(.hljs-number, .hljs-attr, .hljs-attribute, .hljs-built_in) {
+		color: #f0c676;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.cubexp-text-editor, .cubexp-text-viewer)
+		:is(.hljs-title, .hljs-type, .hljs-section, .hljs-variable) {
+		color: #9acbff;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		:is(.als-ofs-pdf-viewer__viewport, .cube-ofd-viewer, .cube-ofd-body) {
+		background: var(--graphics-stage) !important;
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		.als-ofs-pdf-viewer__page-rail
+		.als-ofs-ui-slide-thumbnail {
+		background: var(--graphics-muted);
+		color: var(--graphics-text);
+		border-color: var(--graphics-border);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		.als-ofs-pdf-viewer__page-rail
+		.als-ofs-ui-slide-thumbnail:is([data-active="true"], [aria-pressed="true"]) {
+		background: var(--graphics-selected);
+		border-color: var(--graphics-accent);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		.als-ofs-pptx-editor-component
+		:is(.editor-section-toggle, .editor-section-title, .editor-section-action) {
+		color: var(--graphics-text);
+	}
+
+	:root[data-cubeoffice-appearance="dark"]
+		.als-ofs-pptx-editor-component
+		.editor-thumbnail:is(:hover, :focus-visible, [aria-pressed="true"], [aria-current="true"]) {
+		background: var(--graphics-selected);
+		border-color: var(--graphics-accent);
+	}
+}
+
+/* Native desktop dialogs are outside the shared editor shell. */
+:root[data-cubeoffice-appearance="dark"] :is(.about-dialog, .update-dialog, .unsaved-dialog) {
+	background: var(--graphics-panel) !important;
+	color: var(--graphics-text);
+	border-color: var(--graphics-border);
+}
+:root[data-cubeoffice-appearance="dark"]
+	:is(
+		.about-dialog__close,
+		.update-dialog__close,
+		.about-dialog__summary,
+		.about-dialog__version,
+		.update-dialog__content p,
+		.update-dialog__content small,
+		.update-dialog__notes h3,
+		.unsaved-dialog__content p
+	) {
+	color: var(--graphics-secondary);
+}
+:root[data-cubeoffice-appearance="dark"]
+	:is(
+		.about-dialog__secondary,
+		.update-dialog__secondary,
+		.unsaved-dialog__secondary,
+		.about-dialog__version,
+		.about-dialog__formats span,
+		.update-dialog__notes-body code
+	) {
+	background: var(--graphics-muted);
+	color: var(--graphics-text);
+	border-color: var(--graphics-border);
+}
+:root[data-cubeoffice-appearance="dark"] :is(.about-dialog__close, .update-dialog__close):hover {
+	background: var(--graphics-hover);
+	color: var(--graphics-text);
+}
+:root[data-cubeoffice-appearance="dark"] :is(.about-dialog__eyebrow, .update-dialog__notes-body a) {
+	color: var(--graphics-accent);
+}
+:root[data-cubeoffice-appearance="dark"] .update-dialog__notes-body :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--graphics-text);
+}
+:root[data-cubeoffice-appearance="dark"]
+	:is(.unsaved-dialog__error, .update-dialog__error, .cube-ofd-error) {
+	color: #fda4af !important;
+	background: #492a34 !important;
+}
+:root[data-cubeoffice-appearance="dark"] :is(.unsaved-dialog__mark, .cube-ofd-warning) {
+	color: #f0c676;
+	background: #453927;
+}
+:root[data-cubeoffice-appearance="dark"] .unsaved-dialog__discard {
+	color: #fda4af;
+	background: #492a34;
+	border-color: #885361;
+}
+:root[data-cubeoffice-appearance="dark"] .update-dialog__content .update-dialog__ready {
+	color: #a5d6b0;
+	background: #253e34;
+}
+:root[data-cubeoffice-appearance="dark"] .update-dialog__indeterminate {
+	background: var(--graphics-muted);
+}
+/* Explicit Light must also win when the operating system uses Dark. */
+:root[data-cubeoffice-appearance="light"] .als-ofs-pdf-viewer__viewport {
+	background: var(--graphics-stage) !important;
+}
+
+:root[data-cubeoffice-appearance="dark"] .ai-connect__notice {
+	color: #a5d6b0;
+	background: #253e34;
+}
+:root[data-cubeoffice-appearance="dark"] :is(.ai-connect__error, .ai-connect__detail-error) {
+	color: #fda4af;
+	background: #492a34;
+}
+:root[data-cubeoffice-appearance="dark"]
+	:is(.ai-connect__warning, .ai-connect__app-copy small[data-state="needs-attention"]) {
+	color: #f0c676;
+	background: #453927;
+}
+:root[data-cubeoffice-appearance="dark"]
+	:is(.ai-connect__mark, .ai-connect__empty-icon, .ai-connect__back) {
+	color: var(--graphics-accent) !important;
+	background: var(--graphics-selected) !important;
+}
+:root[data-cubeoffice-appearance="dark"] .ai-connect__secondary:hover:not(:disabled) {
+	background: var(--graphics-hover);
+}
+
+:root[data-cubeoffice-appearance="dark"] .ai-connect__danger-link {
+	color: #fda4af;
+}
+:root[data-cubeoffice-appearance="dark"]
+	:is(.ai-connect__app-copy small[data-state="connected"], .ai-connect__facts dd) {
+	color: #a5d6b0 !important;
+}
+
+:root[data-cubeoffice-appearance="dark"]
+	:is(
+		.als-ofs-docx-office-editor__equation-dialog-notice,
+		.als-ofs-docx-office-editor__reference-integrity,
+		.als-ofs-docx-office-editor__reference-integrity-kind,
+		.als-ofs-xlsx-validation-message
+	) {
+	background: #453927;
+	color: #f0c676;
+	border-color: #80683b;
+}
+:root[data-cubeoffice-appearance="dark"]
+	.als-ofs-docx-office-editor__reference-integrity
+	> header
+	span {
+	color: #f0c676;
+}
+:root[data-cubeoffice-appearance="dark"]
+	.als-ofs-docx-office-editor__compare-badges
+	> span:not([data-change]) {
+	background: var(--graphics-muted);
+	color: var(--graphics-secondary);
+}
+
+/* Workbook OS-media rules must not override an explicit application choice. */
+:root[data-cubeoffice-appearance="light"] .desktop-app .als-ofs-xlsx-office-editor {
+	--als-ofs-xlsx-bg: #f5f7fa;
+	--als-ofs-xlsx-surface: #ffffff;
+	--als-ofs-xlsx-cell-bg: #ffffff;
+	--als-ofs-xlsx-text: #2a3f55;
+	--als-ofs-xlsx-muted: #44566b;
+	--als-ofs-xlsx-text-faint: #44566b;
+	--als-ofs-xlsx-border: #e8ecf0;
+	--als-ofs-xlsx-border-strong: #c9d1db;
+	--als-ofs-xlsx-grid-header: #f3f6f4;
+	--als-ofs-xlsx-grid-header-hover: #e8efeb;
+	--als-ofs-xlsx-shell-muted: #f5f7fa;
+	--als-ofs-xlsx-shell-hover: #e8ecf0;
+}
+:root[data-cubeoffice-appearance]
+	:is(.als-ofs-xlsx-column-header, .als-ofs-xlsx-row-header, .als-ofs-xlsx-sheet-tab) {
+	color: var(--als-ofs-xlsx-muted);
+}
+:root[data-cubeoffice-appearance]
+	:is(.als-ofs-xlsx-column-header, .als-ofs-xlsx-row-header, .als-ofs-xlsx-grid-corner) {
+	background: var(--als-ofs-xlsx-grid-header);
+}
+:root[data-cubeoffice-appearance]
+	:is(.als-ofs-xlsx-column-header.is-selected, .als-ofs-xlsx-row-header.is-selected) {
+	color: var(--als-ofs-xlsx-green-dark);
+	background: var(--als-ofs-xlsx-green-soft);
+}
+:root[data-cubeoffice-appearance] .als-ofs-xlsx-sheet-tab.is-active {
+	color: var(--als-ofs-xlsx-green-dark);
+	background: var(--als-ofs-xlsx-surface);
+}
+:root[data-cubeoffice-appearance] .als-ofs-xlsx-grid-scroll {
+	scrollbar-color: var(--als-ofs-xlsx-border-strong) var(--als-ofs-xlsx-surface);
+}
+:root[data-cubeoffice-appearance] .als-ofs-xlsx-grid-scroll::-webkit-scrollbar-track {
+	background: var(--als-ofs-xlsx-surface);
+}
+:root[data-cubeoffice-appearance] .als-ofs-xlsx-grid-scroll::-webkit-scrollbar-thumb {
+	background: var(--als-ofs-xlsx-border-strong);
+	border-color: var(--als-ofs-xlsx-surface);
+}
+:root[data-cubeoffice-appearance] .als-ofs-xlsx-sheet-tab:hover {
+	background: var(--als-ofs-xlsx-shell-hover);
+}
+:root[data-cubeoffice-appearance] .als-ofs-xlsx-cell:hover {
+	background: var(--als-ofs-xlsx-shell-hover) !important;
+}

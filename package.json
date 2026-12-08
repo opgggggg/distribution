@@ -28,6 +28,7 @@
 		"desktop:web": "npm run prepare:upstream && node scripts/run-cubeoffice-desktop.mjs --renderer-only",
 		"desktop:dev": "npm run prepare:upstream && node scripts/run-cubeoffice-desktop.mjs --command dev",
 		"desktop:config": "node scripts/run-cubeoffice-desktop.mjs --print-config",
+		"test:desktop-appearance": "node scripts/tests/desktop-appearance.cjs",
 		"test:open-formats": "node --test scripts/tests/open-formats.test.mjs",
 		"test:desktop-branding": "node --test scripts/tests/desktop-branding.test.mjs scripts/tests/run-upstream.test.mjs",
 		"desktop:build": "npm run build:packages && node scripts/run-cubeoffice-desktop.mjs",

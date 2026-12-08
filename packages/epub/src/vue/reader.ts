@@ -49,6 +49,8 @@ export const EpubReader = defineComponent({
 		source: { type: [Blob, ArrayBuffer, Uint8Array, String] as PropType<EpubSource | string>, required: true },
 		fileName: { type: String, default: "book.epub" },
 		locale: { type: String, default: undefined },
+		/** Host appearance for automatic reading; explicit reading themes still win. */
+		colorScheme: { type: String as PropType<"light" | "dark">, default: undefined },
 		/** Shows a back button in the touch top bar; the host handles `exit`. */
 		exitable: { type: Boolean, default: false },
 		/** Hosts share document navigation; reader actions stay in the bottom controls. */
@@ -102,7 +104,7 @@ export const EpubReader = defineComponent({
 
 		const touch = computed(() => props.form === "touch" || (props.form === "auto" && (coarse.value || width.value < 720)));
 		const themeName = computed<Exclude<ReaderThemeName, "auto">>(() =>
-			preferences.value.theme === "auto" ? (systemDark.value ? "dark" : "light") : preferences.value.theme);
+			preferences.value.theme === "auto" ? (props.colorScheme ?? (systemDark.value ? "dark" : "light")) : preferences.value.theme);
 		const theme = computed(() => READER_THEMES[themeName.value]);
 		const fixed = computed(() => book.value?.layout === "pre-paginated");
 		const tocRows = computed(() => flatten(book.value?.toc ?? []));
